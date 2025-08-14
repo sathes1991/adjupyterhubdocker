@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  jupyterhub:
+    build: .
+    container_name: jupyterhub
+    restart: always
+    privileged: true
+    ports:
+      - "8899:8899"
+    #working_dir: /home  
+    volumes:
+      - ./jupyterhub_config.py:/srv/jupyterhub/jupyterhub_config.py
+      - /etc/sssd:/etc/sssd:ro
+      - /var/lib/sss:/var/lib/sss:ro
+      - /run/sssd:/run/sssd:ro            # <-- ADD THIS LINE
+      - /etc/pam.d:/etc/pam.d:ro
+      - /etc/nsswitch.conf:/etc/nsswitch.conf:ro
+      - /home/users:/home/users
+      - /home/projects:/home/projects
+      - /mnt/remote/analytics:/mnt/remote/analytics:ro 
